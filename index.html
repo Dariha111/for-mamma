@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💗 For You Mom</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital@1&family=Poppins:wght@300;500;700&display=swap');
+
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#ffdbe8,#fff6f9);
+font-family:Poppins;
+overflow:hidden;
+}
+
+.card{
+width:92%;
+max-width:480px;
+background:rgba(255,255,255,0.78);
+backdrop-filter:blur(10px);
+padding:28px;
+border-radius:25px;
+text-align:center;
+box-shadow:0 10px 35px rgba(0,0,0,0.1);
+position:relative;
+}
+
+.title{
+font-family:"Playfair Display";
+font-style:italic;
+font-size:26px;
+color:#ff4f93;
+margin-bottom:10px;
+}
+
+.text{
+font-size:20px;
+min-height:120px;
+line-height:1.6;
+color:#444;
+display:flex;
+justify-content:center;
+align-items:center;
+transition:0.5s;
+}
+
+.fade{
+animation:fade 0.7s ease;
+}
+
+@keyframes fade{
+from{opacity:0;transform:translateY(15px);}
+to{opacity:1;transform:translateY(0);}
+}
+
+button{
+width:100%;
+margin-top:12px;
+padding:14px;
+border:none;
+border-radius:40px;
+cursor:pointer;
+font-size:15px;
+transition:0.2s;
+}
+
+.primary{
+background:#ff6fae;
+color:white;
+box-shadow:0 8px 20px rgba(255,110,168,0.3);
+}
+
+.secondary{
+background:#eee;
+color:#ff5d9a;
+}
+
+button:hover{
+transform:scale(1.02);
+}
+
+/* floating hearts */
+.heart{
+position:absolute;
+font-size:18px;
+opacity:0.3;
+animation:float 8s linear forwards;
+pointer-events:none;
+}
+
+@keyframes float{
+0%{transform:translateY(100vh);}
+100%{transform:translateY(-100px);}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<div class="title">💗 for you</div>
+
+<img src="mom.png" style="width:90px;border-radius:50%;margin:10px 0;">
+
+<div class="text" id="text">...</div>
+
+<button class="primary" id="b1"></button>
+<button class="secondary" id="b2"></button>
+
+</div>
+
+<script>
+
+let scene=0;
+
+const text=document.getElementById("text");
+const b1=document.getElementById("b1");
+const b2=document.getElementById("b2");
+
+const scenes=[
+
+{
+t:"a new day starts quietly… 💗\nyou already have a lot on your mind.",
+a1:"continue",
+a2:"pause for a moment"
+},
+
+{
+t:"you’re already doing things for everyone…\nmaking food, cleaning, thinking ahead…",
+a1:"keep going",
+a2:"take a small break"
+},
+
+{
+t:"sometimes people don’t say it enough…\nbut everything you do is noticed 💗",
+a1:"continue",
+a2:"continue"
+},
+
+{
+t:"you carry so much… quietly.\nyou think about everyone before yourself.",
+a1:"continue",
+a2:"continue"
+},
+
+{
+t:"the day is finally slowing down… 🌙\nyou deserve to rest.",
+a1:"sit quietly",
+a2:"keep working"
+},
+
+{
+t:"you are not just doing everything…\nyou are holding everything together 💗",
+a1:"...",
+a2:"..."
+},
+
+{
+t:"thank you for everything you do.\nyou are loved more than you know 💗",
+a1:"end",
+a2:"end"
+}
+
+];
+
+function load(){
+
+text.classList.remove("fade");
+void text.offsetWidth;
+text.classList.add("fade");
+
+text.innerText=scenes[scene].t;
+b1.innerText=scenes[scene].a1;
+b2.innerText=scenes[scene].a2;
+
+}
+
+function next(){
+
+scene++;
+
+if(scene>=scenes.length){
+end();
+return;
+}
+
+load();
+
+}
+
+function end(){
+
+document.body.innerHTML=`
+<div style="text-align:center;padding:30px;font-family:Poppins">
+<h1 style="font-family:Playfair Display;color:#ff4f93">
+💗 thank you mom 💗
+</h1>
+<p style="font-size:18px">
+you are loved.<br>
+you are important.<br>
+you deserve rest 💗
+</p>
+</div>
+`;
+
+}
+
+b1.onclick=next;
+b2.onclick=next;
+
+load();
+
+/* floating hearts */
+setInterval(()=>{
+
+const h=document.createElement("div");
+h.className="heart";
+h.innerText=["💗","🌸","💞","💐"][Math.floor(Math.random()*4)];
+h.style.left=Math.random()*100+"vw";
+h.style.animationDuration=(6+Math.random()*4)+"s";
+
+document.body.appendChild(h);
+
+setTimeout(()=>h.remove(),10000);
+
+},500);
+
+</script>
+
+</body>
+</html>
